@@ -139,6 +139,8 @@ h1 { font-size: 34px; margin: 6px 0 10px; }
 }
 #kotteRuta { width: 62px; flex: 0 0 62px; }
 #fbText { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; }
+.nastarad { flex: 0 0 auto; display: flex; justify-content: center; }
+.nastarad .play { margin: 0; }
 
 /* slutruta – ogenomskinlig och över allt */
 #ruta {

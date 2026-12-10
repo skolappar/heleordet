@@ -118,6 +118,7 @@ function visaUppgift(forsta) {
   const nyNiva = S.i === 0 || forsta;
   $('#tema').textContent = 'Nivå ' + (S.niva + 1) + ' · ' + D.nivaer[S.niva].namn;
   $('#fbText').textContent = '';
+  $('#nastarad').hidden = true;
   setKotte(nyNiva ? 'hejar' : 'nyfiken', '');
 
   if (r.typ === 'bygg') {
@@ -166,11 +167,7 @@ function svar(text, knapp) {
     tala(r.rattText);
     uppdateraHud();
     skicka('round_done', Math.round(100 * Object.keys(S.klara).length / 15));
-    if (alltKlart()) {
-      timer = setTimeout(avsluta, 2200);
-    } else {
-      timer = setTimeout(nastaUppgift, 2000);
-    }
+    visaNasta();
   } else {
     S.forsok += 1;
     pip(220, 0.16, 'triangle');
@@ -185,6 +182,18 @@ function svar(text, knapp) {
     }
     S.fas = 'fraga';
   }
+}
+
+/* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
+function visaNasta() {
+  $('#nastarad').hidden = false;
+  $('#nasta').scrollIntoView({ block: 'nearest' });
+}
+
+function nasta() {
+  if (S.fas !== 'klar') return;
+  $('#nastarad').hidden = true;
+  if (alltKlart()) avsluta(); else nastaUppgift();
 }
 
 function avsluta() {
@@ -227,6 +236,7 @@ function bind() {
     const k = ev.target.closest('#svar .kort');
     if (k) svar(k.textContent, k);
   }, true);
+  $('#nasta').addEventListener('click', nasta);
   $('#rutaKnapp').addEventListener('click', function () {
     $('#ruta').hidden = true;
     S.klara = {}; S.stjarnor = {}; S.niva = 0; S.i = 0;

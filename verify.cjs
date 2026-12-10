@@ -160,7 +160,8 @@ check('kotten.js med defer', /kotten\.js[^>]*defer/.test(index));
 const ordning = ['ljud/lines.js', 'ljud/rosten.js', 'data.js', 'app.js'].map(function (s) { return index.indexOf('src="' + s + '"'); });
 check('skriptordning lines → rosten → data → app', ordning.every(function (p, i) { return p >= 0 && (i === 0 || p > ordning[i - 1]); }), ordning.join(','));
 const externa = (index.match(/(?:src|href)="(https?:\/\/[^"]+)"/g) || []);
-check('endast kotten.js är extern', externa.every(function (u) { return u.indexOf('skolappar.org/kotten.js') >= 0; }), externa.join(' '));
+/* länkar (href) till appens egen adress och katalogsida på skolappar.org är tillåtna; inget annat externt laddas */
+check('endast kotten.js är extern', externa.every(function (u) { return u.indexOf('skolappar.org/kotten.js') >= 0 || /^href="https:\/\/[a-z0-9.-]*skolappar\.org\//.test(u); }), externa.join(' '));
 check('round_start skickas', appjs.indexOf("skicka('round_start')") >= 0);
 check('round_done med procent skickas', appjs.indexOf("skicka('round_done'") >= 0);
 check('level skickas', appjs.indexOf("skicka('level'") >= 0);
