@@ -32,7 +32,7 @@ window.HO = {
     {
       niva: 1, typ: 'valj',
       mening: 'Efter badet torkar vi oss med en ___.',
-      kort: ['badhandduk', 'bad handduk', 'strandhandduk'],
+      kort: ['badhandduk', 'bad handduk', 'badhanduk'],
       ratt: 'badhandduk', delar: ['bad', 'handduk'],
       talaFraga: 'Efter badet torkar vi oss med en badhandduk. Vilket ord är rätt skrivet?',
       rattText: 'Rätt! Badhandduk skrivs som ett ord.',
@@ -69,10 +69,10 @@ window.HO = {
     },
     {
       niva: 2, typ: 'tvaEtt',
-      mening: 'Ta med en penna, ___ en linjal.',
+      mening: 'Ta med något att skriva med, ___ en penna.',
       kort: ['till exempel', 'tillexempel', 'till exsempel'],
       ratt: 'till exempel',
-      talaFraga: 'Ta med en penna, till exempel en linjal. Vilken skrivning är rätt?',
+      talaFraga: 'Ta med något att skriva med, till exempel en penna. Vilken skrivning är rätt?',
       rattText: 'Rätt! Till exempel skrivs som två ord.',
       hint: 'Till exempel är två ord: till och exempel.'
     },
